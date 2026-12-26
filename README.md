@@ -61,6 +61,16 @@ A simple word search over the approved guides, in English, Hindi and Hindi in La
 
 Optional. It only sends password reset links to administrators, and `create-admin` can set a new password without it. Set `SMTP_USER` and `SMTP_PASS` in `server/.env` and restart. For Gmail, use an app password. Set `APP_URL` to the public address when you host the site.
 
+## Deploy on Render
+
+The GitHub Actions workflow runs the server and client tests and builds the website on pull requests and pushes to `main`. A push to `main` triggers a Render deploy only after those checks pass.
+
+1. Create a MongoDB database (for example, on MongoDB Atlas) and connect this repository to Render using the root `render.yaml` Blueprint. Set `MONGODB_URI` to the database connection string when prompted. Render generates `JWT_SECRET`.
+2. In the Render service settings, create a deploy hook.
+3. In the GitHub repository settings, add an Actions repository secret named `RENDER_DEPLOY_HOOK_URL` with that hook URL.
+
+Automatic deploys are disabled in the Render Blueprint so deployments go through the passing GitHub checks. Set `APP_URL` to the service's public URL in Render after it is created. A push to `main` fails its deploy job with an explicit error until the repository secret is configured.
+
 ## Security notes
 
 - Passwords are hashed with bcrypt. The session is a signed token in an HTTP-only, SameSite cookie, and HTTPS-only when `NODE_ENV=production`.
