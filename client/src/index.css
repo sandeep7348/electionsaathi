@@ -1,0 +1,28 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Mukta', 'Noto Sans Devanagari', system-ui, sans-serif;
+  --color-navy: #14285a;
+  --color-navy-dark: #0d1b40;
+  --color-navy-tint: #eef2fa;
+  --color-saffron: #f59a23;
+  --color-saffron-tint: #fef3e2;
+  --color-ink: #1b2438;
+  --color-muted: #55607a;
+  --color-line: #ccd4e2;
+  --color-danger: #a8261b;
+}
+@layer base {
+  body { @apply bg-white font-sans text-[17px] leading-relaxed text-ink antialiased; }
+  h1, h2 { @apply font-bold text-navy text-balance leading-tight; }
+  :focus-visible { outline: 3px solid var(--color-saffron); outline-offset: 2px; }
+}
+@layer components {
+  .btn { @apply inline-flex min-h-12 cursor-pointer items-center justify-center rounded-md border border-navy px-5 font-semibold text-navy no-underline hover:bg-navy-tint disabled:cursor-default disabled:opacity-60; }
+  .btn-main { @apply bg-navy text-white hover:bg-navy-dark; }
+  .btn-whatsapp { @apply border-[#075e54] bg-[#075e54] text-white hover:bg-[#05463f]; }
+  .btn-danger { @apply border-danger text-danger hover:bg-red-50; }
+  .field { @apply min-h-12 w-full rounded-md border border-[#8a96ad] bg-white px-3 text-ink; }
+  .field[aria-invalid='true'] { @apply border-2 border-danger; }
+  .link { @apply font-semibold text-navy underline underline-offset-4; }
+}

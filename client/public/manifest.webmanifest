@@ -1,0 +1,20 @@
+{
+  "id": "/",
+  "name": "ElectionSaathi",
+  "short_name": "ElectionSaathi",
+  "description": "Independent guide to voter forms and documents in Hindi and English. Not a government app.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#14285a",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Find your voter form", "url": "/forms", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Ask a question", "url": "/assistant", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
